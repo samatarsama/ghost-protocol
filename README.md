@@ -4,6 +4,8 @@
 
 > ⚠️ **For authorized security testing only.** Ghost Protocol is designed to be run against systems you own or have explicit written permission to test (for example a published vulnerability disclosure program). Running it against anyone else's infrastructure is illegal in most jurisdictions. The scope-enforcement design helps you stay within authorization, but the responsibility is yours. The authors accept no liability for misuse.
 
+> **See the [visual guide](docs/GUIDE.md) for a tab-by-tab walkthrough with screenshots.**
+
 ## What it does
 
 - **Reconnaissance**, passive subdomain enumeration, Shodan lookups, 229 curated Google/Bing dorks across 26 categories, a read-only crawler with a SQLite FTS5 search index
