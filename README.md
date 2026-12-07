@@ -30,7 +30,7 @@
 Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ghost-protocol.git
+git clone https://github.com/samatarsama/ghost-protocol.git
 cd ghost-protocol
 pip install -r requirements.txt
 bash scripts/start.sh
@@ -47,7 +47,12 @@ Open http://127.0.0.1:8900/ in a browser.
 
 ## Documentation
 
-Full documentation is in `docs/` (or see the top-level README files per module: `README_backend.md`, `README_frontend.md`, `README_modkit.md`, etc.)
+All documentation lives under [`docs/`](docs/).
+
+- **[Visual guide](docs/GUIDE.md)** - tab-by-tab walkthrough with 27 screenshots. Start here.
+- **[Full technical reference](docs/FULL_DOCUMENTATION.md)** - consolidated reference, 41 KB single file.
+- **[docs/README.md](docs/README.md)** - index of per-module documentation.
+- Per-module references: [backend](docs/backend.md), [frontend](docs/frontend.md), [scope](docs/backend.md#scope), [recon](docs/recon.md), [search](docs/search.md), [modkit](docs/modkit.md), [owasp](docs/owasp.md), [versions](docs/versions.md), [dorks](docs/dorks.md), [repeater](docs/repeater.md), [reports](docs/reports.md), [engagements](docs/engagements.md), [ai_runner](docs/ai_runner.md), [deep_dive](docs/deep_dive.md), [audit](docs/audit.md), [platform](docs/platform.md), [mcp](docs/mcp.md).
 
 ## Architecture
 
