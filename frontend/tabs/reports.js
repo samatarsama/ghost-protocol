@@ -65,7 +65,7 @@ async function loadMarked() {
   clear(host);
   let items = [];
   try {
-    const r = await apiGet("/api/reports/marked");
+    const r = await apiGet("/api/reports/marks");
     items = Array.isArray(r) ? r : (r.marked || r.items || []);
     state.marked = items;
   } catch (e) {
