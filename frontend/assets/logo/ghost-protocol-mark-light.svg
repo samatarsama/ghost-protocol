@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100" fill="none" role="img" aria-label="Ghost Protocol mark">
+<title>Ghost Protocol mark</title>
+<path d="M12 26V12H26M74 12H88V26M88 74V88H74M26 88H12V74" stroke="#2F7F14" stroke-width="3" stroke-linecap="square"/>
+<path d="M30 65V41.5A20 20 0 0 1 70 41.5V65L65 61 60 66.5 55 61 50 66.5 45 61 40 66.5 35 61Z" stroke="#0B0F14" stroke-width="3.2" stroke-linejoin="miter" stroke-miterlimit="8"/>
+<path d="M56.3 62.8L60 65.5 63.7 62.8 59.2 77.3Z" fill="#0B0F14"/>
+<path d="M43.7 62.8L40 65.5 36.3 62.8 40.8 77.3Z" fill="#0B0F14"/>
+<path d="M37 36.7L46 41.3V48.8L37 44.2Z" fill="#0B0F14"/>
+<path d="M63 36.7L54 41.3V48.8L63 44.2Z" fill="#2F7F14"/>
+<path d="M59.2 76.1C59.2 76.1 61.4 78.9 61.4 80.3A2.2 2.2 0 0 1 57 80.3C57 78.9 59.2 76.1 59.2 76.1Z" fill="#2F7F14"/>
+</svg>

@@ -4,65 +4,129 @@
 
 :root {
   color-scheme: dark;
-  /* palette (dark default) */
-  --bg:            #0d1117;
-  --bg-alt:        #11161d;
-  --panel:         #161b22;
-  --panel-alt:     #1c232c;
-  --border:        #2a313c;
-  --border-soft:   #222831;
-  --fg:            #d7dde5;
-  --fg-dim:        #9aa4b2;
-  --fg-muted:      #6b7682;
-  --accent:        #4c8dff;
-  --accent-dim:    #27406b;
-  --focus:         #6ea8ff;
 
-  /* status */
-  --green:  #3fb950;
-  --amber:  #d29922;
-  --red:    #f85149;
+  /* ===== Brand tokens ===== */
+  --gp-accent:       #A8FF3E;                    /* toxic green (dark bg) */
+  --gp-accent-light: #2F7F14;                    /* green for light bg */
+  --gp-accent-dim:   rgba(168, 255, 62, 0.15);   /* chip bg */
+  --gp-accent-glow:  rgba(168, 255, 62, 0.35);   /* glow */
+  --gp-ink-light:    #E8EEF2;                     /* light text */
+  --gp-ink-dark:     #0B0F14;                     /* dark bg + dark text */
+  --gp-muted:        #93A1AD;                     /* tagline muted on dark */
+  --gp-muted-light:  #4A5560;                     /* tagline muted on light */
+
+  /* ===== Semantic palette (map existing names to brand, dark default) ===== */
+  --bg:            var(--gp-ink-dark);
+  --bg-elevated:   #121821;
+  --bg-sunken:     #060A0F;
+  --bg-alt:        #0F141B;
+  --panel:         var(--bg-elevated);
+  --panel-alt:     #1a222d;
+  --border:        rgba(232, 238, 242, 0.08);
+  --border-strong: rgba(232, 238, 242, 0.16);
+  --border-soft:   rgba(232, 238, 242, 0.05);
+  --fg:            var(--gp-ink-light);
+  --fg-dim:        #b4c0cc;
+  --fg-muted:      var(--gp-muted);
+  --accent:        var(--gp-accent);
+  --accent-dim:    var(--gp-accent-dim);
+  --focus:         #c6ff7a;
+
+  /* ===== Status ===== */
+  --status-ok:   var(--gp-accent);
+  --status-warn: #FFB020;
+  --status-err:  #FF4D4F;
+  --status-info: #4EB7FF;
+  --green:  var(--status-ok);
+  --amber:  var(--status-warn);
+  --red:    var(--status-err);
   --violet: #a371f7;
-  --green-bg:  rgba(63,185,80,.14);
-  --amber-bg:  rgba(210,153,34,.14);
-  --red-bg:    rgba(248,81,73,.14);
+  --green-bg:  rgba(168,255,62,.14);
+  --amber-bg:  rgba(255,176,32,.14);
+  --red-bg:    rgba(255,77,79,.14);
   --violet-bg: rgba(163,113,247,.14);
 
   /* severity */
-  --sev-critical: #f85149;
+  --sev-critical: #FF4D4F;
   --sev-high:     #ff7b4a;
-  --sev-medium:   #d29922;
-  --sev-low:      #58a6ff;
+  --sev-medium:   #FFB020;
+  --sev-low:      #4EB7FF;
   --sev-info:     #8b949e;
+
+  /* ===== Motion ===== */
+  --t-fast: 120ms cubic-bezier(.2,.8,.2,1);
+  --t-base: 200ms cubic-bezier(.2,.8,.2,1);
+  --t-slow: 360ms cubic-bezier(.2,.8,.2,1);
 
   --radius: 7px;
   --radius-sm: 5px;
   --gap: 14px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font: var(--font-sans);
+  --mono: var(--font-mono);
   --sidebar-w: 198px;
   --topbar-h: 46px;
 }
 
+/* Light tokens, shared by system preference (unless the user forced dark)
+   and by an explicit data-theme="light" choice from the top-bar toggle. */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     color-scheme: light;
-    --bg:          #f4f6f9;
-    --bg-alt:      #eceff3;
-    --panel:       #ffffff;
-    --panel-alt:   #f2f4f7;
-    --border:      #d4dae2;
-    --border-soft: #e3e8ee;
-    --fg:          #1c2430;
-    --fg-dim:      #4a5563;
-    --fg-muted:    #7a8696;
-    --accent:      #2563eb;
-    --accent-dim:  #cbdcff;
-    --focus:       #2563eb;
-    --green-bg:  rgba(63,160,80,.13);
-    --amber-bg:  rgba(190,130,20,.14);
-    --red-bg:    rgba(220,60,55,.12);
-    --violet-bg: rgba(140,90,230,.12);
+    --bg:            #F5F7FA;
+    --bg-elevated:   #FFFFFF;
+    --bg-sunken:     #ECEFF3;
+    --bg-alt:        #EEF1F5;
+    --panel:         #FFFFFF;
+    --panel-alt:     #F2F4F7;
+    --border:        rgba(11, 15, 20, 0.08);
+    --border-strong: rgba(11, 15, 20, 0.16);
+    --border-soft:   rgba(11, 15, 20, 0.05);
+    --fg:            #0B0F14;
+    --fg-dim:        #4a5563;
+    --fg-muted:      var(--gp-muted-light);
+    --accent:        var(--gp-accent-light);
+    --accent-dim:    rgba(47,127,20,.14);
+    --focus:         #2F7F14;
+    --green:         var(--gp-accent-light);
+    --green-bg:      rgba(47,127,20,.13);
+    --amber-bg:      rgba(255,176,32,.16);
+    --red-bg:        rgba(255,77,79,.12);
+    --violet-bg:     rgba(163,113,247,.12);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg:            #F5F7FA;
+  --bg-elevated:   #FFFFFF;
+  --bg-sunken:     #ECEFF3;
+  --bg-alt:        #EEF1F5;
+  --panel:         #FFFFFF;
+  --panel-alt:     #F2F4F7;
+  --border:        rgba(11, 15, 20, 0.08);
+  --border-strong: rgba(11, 15, 20, 0.16);
+  --border-soft:   rgba(11, 15, 20, 0.05);
+  --fg:            #0B0F14;
+  --fg-dim:        #4a5563;
+  --fg-muted:      var(--gp-muted-light);
+  --accent:        var(--gp-accent-light);
+  --accent-dim:    rgba(47,127,20,.14);
+  --focus:         #2F7F14;
+  --green:         var(--gp-accent-light);
+  --green-bg:      rgba(47,127,20,.13);
+  --amber-bg:      rgba(255,176,32,.16);
+  --red-bg:        rgba(255,77,79,.12);
+  --violet-bg:     rgba(163,113,247,.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -83,6 +147,10 @@ body {
 .dim { color: var(--fg-dim); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+
+/* ----- brand typography ----- */
+.mono, code, pre, kbd, samp { font-family: var(--font-mono); }
+h1, h2, h3, .brand, .tb-brand { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-radius: 3px; }
 
@@ -395,3 +463,85 @@ pre.code {
 /* Push rest of the UI down when banner visible */
 body.bypass-on #topbar { margin-top: 44px; }
 body.bypass-on #sidebar { margin-top: 44px; }
+
+/* ===========================================================================
+   Ghost Protocol brand layer, logos, motion, theme toggle.
+   =========================================================================== */
+
+/* ----- sidebar brand ----- */
+.brand { text-decoration: none; color: var(--fg); }
+.brand:hover { text-decoration: none; }
+.brand-mark-img { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* ----- top bar brand block ----- */
+.tb-brand { display: inline-flex; align-items: center; text-decoration: none; }
+.tb-brand:hover { text-decoration: none; }
+.tb-logo { height: 24px; width: auto; display: block; }
+.tb-divider { width: 1px; height: 20px; background: var(--border-strong); margin: 0 12px; flex-shrink: 0; }
+
+/* ----- theme toggle ----- */
+#theme-toggle { cursor: pointer; font: inherit; line-height: 1; }
+#theme-toggle .pill-txt { font-size: 13px; }
+#theme-toggle:hover { border-color: var(--fg-muted); color: var(--fg); }
+
+/* ----- sidebar nav polish ----- */
+.nav-list a {
+  position: relative;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.nav-list a::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 0; border-radius: 2px; background: var(--gp-accent);
+  transition: height var(--t-fast);
+}
+.nav-list a.active::before { height: 60%; }
+.nav-list a.active { background: var(--accent-dim); color: var(--fg); }
+.nav-list a.active .ico { color: var(--accent); }
+.nav-section { letter-spacing: .12em; }
+
+/* ----- motion utilities ----- */
+.fade-in { animation: gp-fade-in var(--t-base) both; }
+@keyframes gp-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+#view { transition: opacity var(--t-fast); }
+#view.swapping { opacity: 0; }
+
+.pill { transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast); }
+
+/* scanner-ghost blink loader */
+.gp-loader {
+  display: inline-block; width: 16px; height: 16px; vertical-align: middle;
+  background: url('/assets/logo/ghost-protocol-mark-16-dark.svg') center/contain no-repeat;
+  animation: gp-pulse 1.2s ease-in-out infinite;
+}
+@keyframes gp-pulse { 0%,100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+
+.finding-row { animation: gp-slide-up var(--t-base) both; }
+@keyframes gp-slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ----- bypass banner, softened to brand ----- */
+.bypass-banner {
+  background: linear-gradient(90deg, #4A0E0E, #7A1515);
+  border-bottom: 1px solid #FF4D4F;
+}
+.bypass-banner .bb-icon { font-size: 0; display: inline-flex; align-items: center; }
+.bypass-banner .bb-icon::before {
+  content: ''; display: inline-block; width: 18px; height: 18px;
+  background: url('/assets/logo/ghost-protocol-mark-dark.svg') center/contain no-repeat;
+  margin-right: 8px; vertical-align: middle;
+  filter: drop-shadow(0 0 4px rgba(255, 77, 79, 0.6));
+}
+@keyframes bb-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.88; }
+}
+
+/* ----- dashboard hero empty state ----- */
+.hero-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 10px; padding: 64px 24px;
+  animation: gp-fade-in var(--t-slow) both;
+}
+.hero-empty .hero-logo { width: min(340px, 72%); height: auto; margin-bottom: 8px; }
+.hero-empty h1 { font-size: 22px; margin: 0; }
+.hero-empty p { color: var(--fg-muted); font-size: 13.5px; margin: 0 0 8px; max-width: 42ch; }

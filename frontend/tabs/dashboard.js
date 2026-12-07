@@ -13,7 +13,34 @@ function normStatus(s) {
   return JOB_STATUSES.includes(s) ? s : "queued";
 }
 
+/** Effective theme, mirrors app.js (stored choice, else system preference). */
+function heroTheme() {
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "light" || attr === "dark") return attr;
+  return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches)
+    ? "light" : "dark";
+}
+
 export async function renderDashboard(view) {
+  // Hero empty-state, shown until a scope is loaded.
+  const heroLogo = el("img", {
+    class: "hero-logo", alt: "Ghost Protocol",
+    src: heroTheme() === "light"
+      ? "/assets/logo/ghost-protocol-logo-stacked-tagline-light.svg"
+      : "/assets/logo/ghost-protocol-logo-stacked-tagline-dark.svg",
+  });
+  const hero = el("div", { class: "hero-empty" }, [
+    heroLogo,
+    el("h1", { text: "Ready to begin" }),
+    el("p", { text: "Load a scope to activate the recon framework." }),
+    el("a", { class: "btn btn-primary", href: "#scope", text: "Load scope" }),
+  ]);
+  view.append(hero);
+  function updateHero() {
+    hero.style.display = state.scopeLoaded ? "none" : "";
+  }
+  updateHero();
+
   view.append(
     el("div", { class: "page-head" }, [
       el("h1", { text: "Dashboard" }),
@@ -64,6 +91,7 @@ export async function renderDashboard(view) {
     } catch { /* reports optional */ }
     renderStats(jobs, findings);
     renderJobs(jobs, null);
+    updateHero();
     const u = document.getElementById("dash-updated");
     if (u) u.textContent = "updated " + new Date().toLocaleTimeString();
   }

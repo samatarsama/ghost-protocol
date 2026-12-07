@@ -337,7 +337,12 @@ async function route() {
   document.querySelectorAll("#nav-list a").forEach((a) =>
     a.classList.toggle("active", a.dataset.tab === tab));
   const view = document.getElementById("view");
+  // subtle swap transition (reduced-motion honored via media query + token zeroing)
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  view.classList.add("swapping");
+  if (!reduce) await new Promise((r) => setTimeout(r, 120));
   clear(view);
+  view.classList.remove("fade-in");
   document.getElementById("main").focus();
   try {
     _cleanup = await ROUTES[tab](view) || null;
@@ -345,6 +350,59 @@ async function route() {
     view.append(el("div", { class: "notice notice-err", text: "Failed to render tab: " + (e.message || e) }));
     console.error(e);
   }
+  view.classList.remove("swapping");
+  void view.offsetWidth;            // restart the fade-in animation
+  view.classList.add("fade-in");
+}
+
+/* ------------------------------------------------------- theme toggle */
+
+const THEME_KEY = "gp-theme";
+
+function systemPrefersLight() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+}
+/** Effective theme accounting for stored choice, else system preference. */
+function effectiveTheme() {
+  const stored = localStorage.getItem(THEME_KEY);
+  if (stored === "light" || stored === "dark") return stored;
+  return systemPrefersLight() ? "light" : "dark";
+}
+/** Swap logo + sidebar mark art to match the active theme. */
+function swapBrandArt(theme) {
+  const light = theme === "light";
+  const logo = document.getElementById("tb-logo");
+  if (logo) logo.src = light
+    ? "/assets/logo/ghost-protocol-logo-horizontal-light.svg"
+    : "/assets/logo/ghost-protocol-logo-horizontal-dark.svg";
+  const mark = document.getElementById("brand-mark-img");
+  if (mark) mark.src = light
+    ? "/assets/logo/ghost-protocol-mark-light.svg"
+    : "/assets/logo/ghost-protocol-mark-dark.svg";
+}
+/** Apply the current theme choice to <html>, swap art + toggle icon. */
+export function applyTheme() {
+  const stored = localStorage.getItem(THEME_KEY);
+  const root = document.documentElement;
+  if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
+  else root.removeAttribute("data-theme");   // follow system
+  const eff = effectiveTheme();
+  swapBrandArt(eff);
+  const icon = document.getElementById("theme-toggle-icon");
+  if (icon) icon.textContent = eff === "light" ? "☀" : "☽";  // sun / moon
+}
+function initThemeToggle() {
+  const btn = document.getElementById("theme-toggle");
+  if (btn) btn.addEventListener("click", () => {
+    localStorage.setItem(THEME_KEY, effectiveTheme() === "light" ? "dark" : "light");
+    applyTheme();
+  });
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+      if (!localStorage.getItem(THEME_KEY)) applyTheme();   // only when following system
+    });
+  }
+  applyTheme();
 }
 
 /* ------------------------------------------------------------------- boot */
@@ -352,6 +410,7 @@ async function route() {
 window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", () => {
   if (!location.hash) location.hash = "#dashboard";
+  initThemeToggle();
   refreshHealth();
   setInterval(refreshHealth, 15000);  // keep top bar fresh
   route();

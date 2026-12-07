@@ -3,18 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recon Suite</title>
+  <title>Ghost Protocol</title>
+
+  <!-- Favicon + web app manifest -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0B0F14">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ghost Protocol">
+  <meta property="og:description" content="Self-hosted recon & AI-assisted pentesting platform. Scope-first.">
+  <meta property="og:image" content="/assets/overview.png">
+  <meta property="og:type" content="website">
+
+  <!-- Brand fonts: Space Grotesk (wordmark/headings) + JetBrains Mono (code).
+       CDN dependency, see /assets/fonts/README.txt for the offline fallback. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>&#128269;</text></svg>" />
 </head>
 <body>
   <div id="app">
     <!-- Sidebar -->
     <nav id="sidebar" aria-label="Primary">
-      <div class="brand">
-        <span class="brand-mark">&#9673;</span>
-        <span class="brand-name">recon&nbsp;suite</span>
-      </div>
+      <a href="#dashboard" class="brand" aria-label="Ghost Protocol home">
+        <img src="/assets/logo/ghost-protocol-mark-dark.svg" alt="" class="brand-mark-img" id="brand-mark-img" aria-hidden="true">
+        <span class="brand-name">Ghost&nbsp;Protocol</span>
+      </a>
       <ul class="nav-list" id="nav-list">
         <li class="nav-section">Functions</li>
         <li><a href="#dashboard" data-tab="dashboard"><span class="ico">&#9636;</span><span class="lbl">Dashboard</span></a></li>
@@ -55,8 +74,12 @@
     <!-- Top bar -->
     <header id="topbar">
       <div class="tb-left">
+        <a href="#dashboard" class="tb-brand" aria-label="Ghost Protocol home">
+          <img src="/assets/logo/ghost-protocol-logo-horizontal-dark.svg" alt="Ghost Protocol" class="tb-logo" id="tb-logo">
+        </a>
+        <span class="tb-divider" aria-hidden="true"></span>
         <span class="tb-label">owner</span>
-        <span id="tb-owner" class="tb-value mono">&mdash;</span>
+        <span id="tb-owner" class="tb-value mono">-</span>
       </div>
       <div class="tb-right">
         <span id="tb-llm" class="pill pill-muted" title="LLM backend status">
@@ -65,17 +88,20 @@
         <span id="tb-scope" class="pill pill-red" title="Scope load state">
           <span class="dot"></span><span class="pill-txt">scope: not loaded</span>
         </span>
+        <button id="theme-toggle" class="pill pill-muted" title="Toggle theme" aria-label="Toggle theme">
+          <span class="pill-txt" id="theme-toggle-icon">&#9789;</span>
+        </button>
       </div>
     </header>
 
     <!-- Scope bypass warning banner (shown when enforcement is OFF) -->
     <div id="bypass-banner" class="bypass-banner hidden" role="alert">
-      <span class="bb-icon">&#9888;</span>
+      <span class="bb-icon" aria-hidden="true"></span>
       <span class="bb-text">
-        <strong>SCOPE DISABLED</strong> &mdash;
+        <strong>SCOPE DISABLED</strong> &ndash;
         all targets are allowed.
         <span id="bb-reason" class="bb-reason mono"></span>
-        <span class="bb-countdown">auto-reactivates in <span id="bb-remaining">&mdash;</span></span>
+        <span class="bb-countdown">auto-reactivates in <span id="bb-remaining">-</span></span>
       </span>
       <button id="bb-reenable" type="button" class="bb-btn">Re-enable scope now</button>
     </div>
