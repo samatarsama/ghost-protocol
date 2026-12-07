@@ -1,0 +1,8 @@
+{
+  "owner": "local-dev (you@example.com)",
+  "authorized_at": "2026-12-05",
+  "hosts": ["127.0.0.1", "localhost", "::1"],
+  "ports": ["8000-9000", 80, 443],
+  "url_prefixes": ["http://127.0.0.1:", "http://localhost:"],
+  "notes": "Safe local defaults for smoke-testing the scanner suite against loopback services only."
+}

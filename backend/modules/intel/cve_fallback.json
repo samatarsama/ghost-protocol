@@ -1,0 +1,1148 @@
+{
+ "_comment": "Offline fallback used only when NVD cannot be reached. A small hand-curated snapshot, not a vulnerability database: an empty answer from it proves nothing. vendor/product are CPE names; ranges are ORed, bounds compare numeric dotted versions.",
+ "generated": "2026-12-05",
+ "cves": [
+  {
+   "id": "CVE-2021-44228",
+   "vendor": "apache",
+   "product": "log4j",
+   "ranges": [
+    {
+     "ge": "2.0",
+     "lt": "2.15.0"
+    }
+   ],
+   "description": "Log4Shell: JNDI lookups in Log4j 2 log messages and parameters let an attacker who controls logged data load and run code from an LDAP or other JNDI endpoint.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 10.0,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "published": "2021-12-10",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+   ],
+   "cwe": [
+    "CWE-502",
+    "CWE-20",
+    "CWE-917"
+   ],
+   "note": "2.12.2 and 2.3.1 are fixed backports that this range still matches"
+  },
+  {
+   "id": "CVE-2021-45046",
+   "vendor": "apache",
+   "product": "log4j",
+   "ranges": [
+    {
+     "ge": "2.0",
+     "lt": "2.16.0"
+    }
+   ],
+   "description": "The Log4Shell fix in Log4j 2.15.0 was incomplete in some non-default configurations, still allowing JNDI lookup injection through Thread Context Map data.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.0,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "published": "2021-12-14",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-45046"
+   ],
+   "cwe": [
+    "CWE-917"
+   ]
+  },
+  {
+   "id": "CVE-2017-5638",
+   "vendor": "apache",
+   "product": "struts",
+   "ranges": [
+    {
+     "ge": "2.3.5",
+     "le": "2.3.31"
+    },
+    {
+     "ge": "2.5.0",
+     "le": "2.5.10"
+    }
+   ],
+   "description": "The Jakarta Multipart parser in Struts 2 mishandles a crafted Content-Type, Content-Disposition or Content-Length header, giving remote command execution through OGNL.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2017-03-11",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-5638"
+   ],
+   "cwe": [
+    "CWE-20"
+   ]
+  },
+  {
+   "id": "CVE-2018-11776",
+   "vendor": "apache",
+   "product": "struts",
+   "ranges": [
+    {
+     "ge": "2.3.0",
+     "le": "2.3.34"
+    },
+    {
+     "ge": "2.5.0",
+     "le": "2.5.16"
+    }
+   ],
+   "description": "Struts 2 results or URL tags with no namespace (or a wildcard namespace) evaluate attacker-supplied OGNL, giving remote code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 8.1,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2018-08-22",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2018-11776"
+   ],
+   "cwe": [
+    "CWE-20"
+   ]
+  },
+  {
+   "id": "CVE-2021-41773",
+   "vendor": "apache",
+   "product": "http_server",
+   "ranges": [
+    {
+     "ge": "2.4.49",
+     "le": "2.4.49"
+    }
+   ],
+   "description": "Path normalization flaw in Apache HTTP Server 2.4.49: path traversal maps URLs to files outside configured directories, and to code execution where CGI is enabled.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "published": "2021-10-05",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-41773"
+   ],
+   "cwe": [
+    "CWE-22"
+   ]
+  },
+  {
+   "id": "CVE-2021-42013",
+   "vendor": "apache",
+   "product": "http_server",
+   "ranges": [
+    {
+     "ge": "2.4.49",
+     "le": "2.4.50"
+    }
+   ],
+   "description": "The fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient; path traversal and remote code execution remained possible.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2021-10-07",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-42013"
+   ],
+   "cwe": [
+    "CWE-22"
+   ]
+  },
+  {
+   "id": "CVE-2021-40438",
+   "vendor": "apache",
+   "product": "http_server",
+   "ranges": [
+    {
+     "le": "2.4.48"
+    }
+   ],
+   "description": "A crafted request uri-path makes mod_proxy forward the request to an origin server of the attacker's choosing (SSRF) in Apache HTTP Server 2.4.48 and earlier.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.0,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "published": "2021-09-16",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-40438"
+   ],
+   "cwe": [
+    "CWE-918"
+   ]
+  },
+  {
+   "id": "CVE-2017-9798",
+   "vendor": "apache",
+   "product": "http_server",
+   "ranges": [
+    {
+     "le": "2.2.34"
+    },
+    {
+     "ge": "2.4.0",
+     "le": "2.4.27"
+    }
+   ],
+   "description": "Optionsbleed: with a Limit directive naming an unknown method in .htaccess, OPTIONS requests leak chunks of process memory.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "published": "2017-09-18",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-9798"
+   ],
+   "cwe": [
+    "CWE-416"
+   ]
+  },
+  {
+   "id": "CVE-2017-7679",
+   "vendor": "apache",
+   "product": "http_server",
+   "ranges": [
+    {
+     "lt": "2.2.33"
+    },
+    {
+     "ge": "2.4.0",
+     "lt": "2.4.26"
+    }
+   ],
+   "description": "mod_mime reads one byte past the end of a buffer when sending a malicious Content-Type response header.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2017-06-20",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-7679"
+   ],
+   "cwe": [
+    "CWE-126"
+   ]
+  },
+  {
+   "id": "CVE-2019-0211",
+   "vendor": "apache",
+   "product": "http_server",
+   "ranges": [
+    {
+     "ge": "2.4.17",
+     "le": "2.4.38"
+    }
+   ],
+   "description": "With MPM event, worker or prefork, code running in a low-privileged child (including in-process scripts) can run arbitrary code as the parent process, usually root, by manipulating the scoreboard.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.8,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2019-04-08",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-0211"
+   ],
+   "cwe": [
+    "CWE-416"
+   ]
+  },
+  {
+   "id": "CVE-2017-7529",
+   "vendor": "nginx",
+   "product": "nginx",
+   "ranges": [
+    {
+     "ge": "0.5.6",
+     "le": "1.13.2"
+    }
+   ],
+   "description": "Integer overflow in the nginx range filter module: a crafted Range request leaks potentially sensitive memory.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "published": "2017-07-13",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-7529"
+   ],
+   "cwe": [
+    "CWE-190"
+   ]
+  },
+  {
+   "id": "CVE-2021-23017",
+   "vendor": "nginx",
+   "product": "nginx",
+   "ranges": [
+    {
+     "ge": "0.6.18",
+     "lt": "1.20.1"
+    }
+   ],
+   "description": "Off-by-one in the nginx resolver: an attacker able to forge UDP answers from the DNS server can overwrite one byte of memory, crashing the worker or worse.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.7,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:H"
+   },
+   "published": "2021-06-01",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-23017"
+   ],
+   "cwe": [
+    "CWE-193"
+   ],
+   "note": "only reachable when a resolver directive is configured"
+  },
+  {
+   "id": "CVE-2019-9511",
+   "vendor": "nginx",
+   "product": "nginx",
+   "ranges": [
+    {
+     "lt": "1.16.1"
+    }
+   ],
+   "description": "HTTP/2 Data Dribble: window size and stream priority manipulation forces the server to queue data in 1-byte chunks, consuming excess CPU and memory.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "published": "2019-08-13",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-9511"
+   ],
+   "cwe": [
+    "CWE-770"
+   ],
+   "note": "1.17.0-1.17.2 mainline is also affected and not covered by this range"
+  },
+  {
+   "id": "CVE-2019-11043",
+   "vendor": "php",
+   "product": "php",
+   "ranges": [
+    {
+     "ge": "7.1.0",
+     "lt": "7.1.33"
+    },
+    {
+     "ge": "7.2.0",
+     "lt": "7.2.24"
+    },
+    {
+     "ge": "7.3.0",
+     "lt": "7.3.11"
+    }
+   ],
+   "description": "In certain nginx + PHP-FPM configurations a crafted URL makes the FPM module write past its FCGI buffer, allowing remote code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2019-10-28",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-11043"
+   ],
+   "cwe": [
+    "CWE-787"
+   ]
+  },
+  {
+   "id": "CVE-2024-4577",
+   "vendor": "php",
+   "product": "php",
+   "ranges": [
+    {
+     "ge": "8.1.0",
+     "lt": "8.1.29"
+    },
+    {
+     "ge": "8.2.0",
+     "lt": "8.2.20"
+    },
+    {
+     "ge": "8.3.0",
+     "lt": "8.3.8"
+    }
+   ],
+   "description": "PHP-CGI on Windows: Best-Fit character conversion lets a crafted query string inject php-cgi command line arguments, giving remote code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2024-06-09",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-4577"
+   ],
+   "cwe": [
+    "CWE-78"
+   ],
+   "note": "Windows CGI deployments only"
+  },
+  {
+   "id": "CVE-2022-21661",
+   "vendor": "wordpress",
+   "product": "wordpress",
+   "ranges": [
+    {
+     "lt": "5.8.3"
+    }
+   ],
+   "description": "Improper sanitization in WP_Query allows SQL injection through plugins or themes that pass user input to it.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "published": "2022-01-06",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-21661"
+   ],
+   "cwe": [
+    "CWE-89"
+   ]
+  },
+  {
+   "id": "CVE-2017-1001000",
+   "vendor": "wordpress",
+   "product": "wordpress",
+   "ranges": [
+    {
+     "ge": "4.7.0",
+     "le": "4.7.1"
+    }
+   ],
+   "description": "The REST API posts controller in WordPress 4.7.0 and 4.7.1 lets unauthenticated users modify any post through a crafted id parameter.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+   },
+   "published": "2017-04-03",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-1001000"
+   ],
+   "cwe": [
+    "CWE-20"
+   ]
+  },
+  {
+   "id": "CVE-2019-8942",
+   "vendor": "wordpress",
+   "product": "wordpress",
+   "ranges": [
+    {
+     "lt": "4.9.9"
+    },
+    {
+     "ge": "5.0.0",
+     "lt": "5.0.1"
+    }
+   ],
+   "description": "An author-level user can run code by uploading a crafted image with PHP in its Exif metadata and getting it included through _wp_attached_file post meta.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 8.8,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2019-02-20",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-8942"
+   ],
+   "cwe": [
+    "CWE-434"
+   ]
+  },
+  {
+   "id": "CVE-2020-25213",
+   "vendor": "webdesi9",
+   "product": "file_manager",
+   "ranges": [
+    {
+     "lt": "6.9"
+    }
+   ],
+   "description": "The File Manager (wp-file-manager) WordPress plugin before 6.9 ships an unprotected elFinder connector, letting unauthenticated users upload and run PHP.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2020-09-09",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2020-25213"
+   ],
+   "cwe": [
+    "CWE-434"
+   ]
+  },
+  {
+   "id": "CVE-2023-32243",
+   "vendor": "wpdeveloper",
+   "product": "essential_addons_for_elementor",
+   "ranges": [
+    {
+     "ge": "5.4.0",
+     "le": "5.7.1"
+    }
+   ],
+   "description": "Unauthenticated password reset in the Essential Addons for Elementor WordPress plugin lets an attacker take over any account, including administrators.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2023-05-12",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2023-32243"
+   ],
+   "cwe": [
+    "CWE-287"
+   ]
+  },
+  {
+   "id": "CVE-2020-11022",
+   "vendor": "jquery",
+   "product": "jquery",
+   "ranges": [
+    {
+     "ge": "1.2",
+     "lt": "3.5.0"
+    }
+   ],
+   "description": "Passing HTML from untrusted sources, even after sanitizing, to jQuery DOM manipulation methods such as .html() or .append() may execute untrusted code.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 6.1,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "published": "2020-04-29",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2020-11022"
+   ],
+   "cwe": [
+    "CWE-79"
+   ]
+  },
+  {
+   "id": "CVE-2020-11023",
+   "vendor": "jquery",
+   "product": "jquery",
+   "ranges": [
+    {
+     "ge": "1.0.3",
+     "lt": "3.5.0"
+    }
+   ],
+   "description": "Passing HTML containing <option> elements from untrusted sources to jQuery DOM manipulation methods may execute untrusted code.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 6.1,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "published": "2020-04-29",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2020-11023"
+   ],
+   "cwe": [
+    "CWE-79"
+   ]
+  },
+  {
+   "id": "CVE-2019-11358",
+   "vendor": "jquery",
+   "product": "jquery",
+   "ranges": [
+    {
+     "lt": "3.4.0"
+    }
+   ],
+   "description": "jQuery.extend(true, {}, ...) mishandles a __proto__ property in the source object, polluting Object.prototype.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 6.1,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "published": "2019-04-20",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-11358"
+   ],
+   "cwe": [
+    "CWE-1321"
+   ]
+  },
+  {
+   "id": "CVE-2015-9251",
+   "vendor": "jquery",
+   "product": "jquery",
+   "ranges": [
+    {
+     "lt": "3.0.0"
+    }
+   ],
+   "description": "A cross-domain Ajax request made without the dataType option executes text/javascript responses, allowing cross-site scripting.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 6.1,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "published": "2018-01-18",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2015-9251"
+   ],
+   "cwe": [
+    "CWE-79"
+   ]
+  },
+  {
+   "id": "CVE-2019-8331",
+   "vendor": "getbootstrap",
+   "product": "bootstrap",
+   "ranges": [
+    {
+     "lt": "3.4.1"
+    },
+    {
+     "ge": "4.0.0",
+     "lt": "4.3.1"
+    }
+   ],
+   "description": "XSS through the tooltip or popover data-template attribute.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 6.1,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "published": "2019-02-20",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-8331"
+   ],
+   "cwe": [
+    "CWE-79"
+   ]
+  },
+  {
+   "id": "CVE-2018-14042",
+   "vendor": "getbootstrap",
+   "product": "bootstrap",
+   "ranges": [
+    {
+     "lt": "3.4.0"
+    },
+    {
+     "ge": "4.0.0",
+     "lt": "4.1.2"
+    }
+   ],
+   "description": "XSS through the data-container property of tooltip.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 6.1,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "published": "2018-07-13",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2018-14042"
+   ],
+   "cwe": [
+    "CWE-79"
+   ]
+  },
+  {
+   "id": "CVE-2018-7600",
+   "vendor": "drupal",
+   "product": "drupal",
+   "ranges": [
+    {
+     "lt": "7.58"
+    },
+    {
+     "ge": "8.0.0",
+     "lt": "8.3.9"
+    },
+    {
+     "ge": "8.4.0",
+     "lt": "8.4.6"
+    },
+    {
+     "ge": "8.5.0",
+     "lt": "8.5.1"
+    }
+   ],
+   "description": "Drupalgeddon2: unsanitized Form API render arrays allow unauthenticated remote code execution on default and common configurations.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2018-03-29",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2018-7600"
+   ],
+   "cwe": [
+    "CWE-20"
+   ]
+  },
+  {
+   "id": "CVE-2019-6340",
+   "vendor": "drupal",
+   "product": "drupal",
+   "ranges": [
+    {
+     "ge": "8.5.0",
+     "lt": "8.5.11"
+    },
+    {
+     "ge": "8.6.0",
+     "lt": "8.6.10"
+    }
+   ],
+   "description": "Some field types do not sanitize data from non-form sources, leading to PHP code execution when RESTful Web Services or another web services module is enabled.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 8.1,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2019-02-21",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-6340"
+   ],
+   "cwe": [
+    "CWE-502"
+   ]
+  },
+  {
+   "id": "CVE-2023-23752",
+   "vendor": "joomla",
+   "product": "joomla\\!",
+   "ranges": [
+    {
+     "ge": "4.0.0",
+     "le": "4.2.7"
+    }
+   ],
+   "description": "An improper access check exposes Joomla 4 web service endpoints to unauthenticated users, leaking configuration including database credentials.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 5.3,
+    "baseSeverity": "MEDIUM",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   },
+   "published": "2023-02-16",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2023-23752"
+   ],
+   "cwe": [
+    "CWE-284"
+   ]
+  },
+  {
+   "id": "CVE-2020-1938",
+   "vendor": "apache",
+   "product": "tomcat",
+   "ranges": [
+    {
+     "ge": "7.0.0",
+     "le": "7.0.99"
+    },
+    {
+     "ge": "8.5.0",
+     "le": "8.5.50"
+    },
+    {
+     "ge": "9.0.0",
+     "le": "9.0.30"
+    }
+   ],
+   "description": "Ghostcat: the AJP connector trusts request attributes, letting anyone who can reach the AJP port read webapp files and, where upload is possible, execute them as JSP.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2020-02-24",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2020-1938"
+   ],
+   "cwe": [
+    "CWE-269"
+   ]
+  },
+  {
+   "id": "CVE-2017-12617",
+   "vendor": "apache",
+   "product": "tomcat",
+   "ranges": [
+    {
+     "ge": "7.0.0",
+     "le": "7.0.81"
+    },
+    {
+     "ge": "8.0.0",
+     "le": "8.0.46"
+    },
+    {
+     "ge": "8.5.0",
+     "le": "8.5.22"
+    },
+    {
+     "ge": "9.0.0",
+     "le": "9.0.0"
+    }
+   ],
+   "description": "With HTTP PUT enabled (readonly=false on the default servlet) a crafted request uploads a JSP file that the server then executes.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 8.1,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2017-10-04",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-12617"
+   ],
+   "cwe": [
+    "CWE-434"
+   ]
+  },
+  {
+   "id": "CVE-2024-23897",
+   "vendor": "jenkins",
+   "product": "jenkins",
+   "ranges": [
+    {
+     "le": "2.441"
+    }
+   ],
+   "description": "The CLI command parser expands '@file' arguments, letting unauthenticated attackers read arbitrary files on the controller, which can lead to code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2024-01-24",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2024-23897"
+   ],
+   "cwe": [
+    "CWE-22"
+   ],
+   "note": "LTS line is fixed in 2.426.3, which this range still matches"
+  },
+  {
+   "id": "CVE-2018-1000861",
+   "vendor": "jenkins",
+   "product": "jenkins",
+   "ranges": [
+    {
+     "le": "2.153"
+    }
+   ],
+   "description": "The Stapler web framework lets crafted URLs invoke methods on Java objects that were never meant to be reachable, leading to code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2018-12-10",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2018-1000861"
+   ],
+   "cwe": [
+    "CWE-502"
+   ],
+   "note": "LTS line is fixed in 2.138.4, which this range still matches"
+  },
+  {
+   "id": "CVE-2021-43798",
+   "vendor": "grafana",
+   "product": "grafana",
+   "ranges": [
+    {
+     "ge": "8.0.0",
+     "le": "8.3.0"
+    }
+   ],
+   "description": "Directory traversal through /public/plugins/<plugin-id>/ gives unauthenticated read access to local files.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "published": "2021-12-07",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-43798"
+   ],
+   "cwe": [
+    "CWE-22"
+   ],
+   "note": "8.0.7, 8.1.8 and 8.2.7 are patched releases that this range still matches"
+  },
+  {
+   "id": "CVE-2021-22205",
+   "vendor": "gitlab",
+   "product": "gitlab",
+   "ranges": [
+    {
+     "ge": "11.9.0",
+     "lt": "13.8.8"
+    },
+    {
+     "ge": "13.9.0",
+     "lt": "13.9.6"
+    },
+    {
+     "ge": "13.10.0",
+     "lt": "13.10.3"
+    }
+   ],
+   "description": "Image files passed to the file parser (ExifTool) are not validated properly, giving unauthenticated remote command execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 10.0,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "published": "2021-04-23",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-22205"
+   ],
+   "cwe": [
+    "CWE-94"
+   ]
+  },
+  {
+   "id": "CVE-2019-7609",
+   "vendor": "elastic",
+   "product": "kibana",
+   "ranges": [
+    {
+     "lt": "5.6.15"
+    },
+    {
+     "ge": "6.0.0",
+     "lt": "6.6.1"
+    }
+   ],
+   "description": "Prototype pollution in the Timelion visualizer lets an attacker with Timelion access run JavaScript, and from there commands, on the Kibana host.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 10.0,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "published": "2019-03-25",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-7609"
+   ],
+   "cwe": [
+    "CWE-94"
+   ]
+  },
+  {
+   "id": "CVE-2019-10744",
+   "vendor": "lodash",
+   "product": "lodash",
+   "ranges": [
+    {
+     "lt": "4.17.12"
+    }
+   ],
+   "description": "defaultsDeep can be tricked into adding or modifying properties of Object.prototype through a constructor payload.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.1,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H"
+   },
+   "published": "2019-07-26",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2019-10744"
+   ],
+   "cwe": [
+    "CWE-1321"
+   ]
+  },
+  {
+   "id": "CVE-2021-23337",
+   "vendor": "lodash",
+   "product": "lodash",
+   "ranges": [
+    {
+     "lt": "4.17.21"
+    }
+   ],
+   "description": "Command injection through the template function.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.2,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2021-02-15",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+   ],
+   "cwe": [
+    "CWE-94"
+   ]
+  },
+  {
+   "id": "CVE-2022-24785",
+   "vendor": "momentjs",
+   "product": "moment",
+   "ranges": [
+    {
+     "ge": "1.0.1",
+     "lt": "2.29.2"
+    }
+   ],
+   "description": "Path traversal in the npm (server-side) build of Moment.js when a user-provided locale string is used to switch locale.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+   },
+   "published": "2022-04-04",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-24785"
+   ],
+   "cwe": [
+    "CWE-22",
+    "CWE-27"
+   ],
+   "note": "affects server-side use; a browser-loaded copy is not exploitable this way"
+  },
+  {
+   "id": "CVE-2022-31129",
+   "vendor": "momentjs",
+   "product": "moment",
+   "ranges": [
+    {
+     "ge": "2.18.0",
+     "lt": "2.29.4"
+    }
+   ],
+   "description": "Inefficient RFC 2822 date parsing gives quadratic-time ReDoS on long user-provided strings.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 7.5,
+    "baseSeverity": "HIGH",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "published": "2022-07-06",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-31129"
+   ],
+   "cwe": [
+    "CWE-400",
+    "CWE-1333"
+   ]
+  },
+  {
+   "id": "CVE-2017-7269",
+   "vendor": "microsoft",
+   "product": "internet_information_services",
+   "ranges": [
+    {
+     "ge": "6.0",
+     "le": "6.0"
+    }
+   ],
+   "description": "Buffer overflow in ScStoragePathFromUrl in the IIS 6.0 WebDAV service: a long 'If: <http://' header in a PROPFIND request gives remote code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2017-03-27",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2017-7269"
+   ],
+   "cwe": [
+    "CWE-119"
+   ]
+  },
+  {
+   "id": "CVE-2022-24086",
+   "vendor": "magento",
+   "product": "magento",
+   "ranges": [
+    {
+     "ge": "2.3.3",
+     "le": "2.3.7"
+    },
+    {
+     "ge": "2.4.0",
+     "le": "2.4.3"
+    }
+   ],
+   "description": "Improper input validation during checkout in Adobe Commerce / Magento Open Source allows unauthenticated arbitrary code execution.",
+   "cvss": {
+    "version": "3.1",
+    "baseScore": 9.8,
+    "baseSeverity": "CRITICAL",
+    "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "published": "2022-02-16",
+   "references": [
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-24086"
+   ],
+   "cwe": [
+    "CWE-20"
+   ],
+   "note": "patch-level suffixes (-p1, -p2) are not distinguished"
+  }
+ ]
+}

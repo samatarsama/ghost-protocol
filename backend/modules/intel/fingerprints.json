@@ -1,0 +1,977 @@
+{
+ "_comment": "Curated version fingerprints. Regexes are Python `re`, matched case-insensitively with search(); capture group 1 (optional) is the version. {version} in cpe is filled with the version or *. Favicon keys are Shodan-style mmh3 hashes.",
+ "headers": [
+  {
+   "header": "Server",
+   "regex": "(?:^|\\s)Apache(?!\\s*Tomcat)(?:/(\\d+(?:\\.\\d+)*))?(?=\\s|$)",
+   "product": "apache",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:http_server:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "Apache[- ]Tomcat(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "tomcat",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:tomcat:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "Apache-Coyote/",
+   "product": "tomcat",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:tomcat:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bnginx(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "nginx",
+   "vendor": "nginx",
+   "cpe": "cpe:2.3:a:nginx:nginx:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bopenresty(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "openresty",
+   "vendor": "openresty",
+   "cpe": "cpe:2.3:a:openresty:openresty:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "Microsoft-IIS(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "iis",
+   "vendor": "microsoft",
+   "cpe": "cpe:2.3:a:microsoft:internet_information_services:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bCaddy(?:/v?(\\d+(?:\\.\\d+)*))?",
+   "product": "caddy",
+   "vendor": "caddyserver",
+   "cpe": "cpe:2.3:a:caddyserver:caddy:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\blighttpd(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "lighttpd",
+   "vendor": "lighttpd",
+   "cpe": "cpe:2.3:a:lighttpd:lighttpd:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bJetty\\(v?(\\d+(?:\\.\\d+)*)",
+   "product": "jetty",
+   "vendor": "eclipse",
+   "cpe": "cpe:2.3:a:eclipse:jetty:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bPython/(\\d+(?:\\.\\d+)*)",
+   "product": "python",
+   "vendor": "python",
+   "cpe": "cpe:2.3:a:python:python:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bWerkzeug/(\\d+(?:\\.\\d+)*)",
+   "product": "werkzeug",
+   "vendor": "palletsprojects",
+   "cpe": "cpe:2.3:a:palletsprojects:werkzeug:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bWerkzeug/",
+   "product": "flask",
+   "vendor": "palletsprojects",
+   "cpe": "cpe:2.3:a:palletsprojects:flask:{version}",
+   "confidence": "low",
+   "note": "Werkzeug is Flask's WSGI layer; Flask itself is implied, not confirmed"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bWSGIServer/[\\d.]+",
+   "product": "django",
+   "vendor": "djangoproject",
+   "cpe": "cpe:2.3:a:djangoproject:django:{version}",
+   "confidence": "low",
+   "note": "wsgiref development server, typical of Django runserver"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bgunicorn(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "gunicorn",
+   "vendor": "gunicorn",
+   "cpe": "cpe:2.3:a:gunicorn:gunicorn:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bOpenSSL/(\\d+(?:\\.\\d+)*[a-z]?)",
+   "product": "openssl",
+   "vendor": "openssl",
+   "cpe": "cpe:2.3:a:openssl:openssl:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bPHP/(\\d+(?:\\.\\d+)*)",
+   "product": "php",
+   "vendor": "php",
+   "cpe": "cpe:2.3:a:php:php:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bPerl/v?(\\d+(?:\\.\\d+)*)",
+   "product": "perl",
+   "vendor": "perl",
+   "cpe": "cpe:2.3:a:perl:perl:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "\\bRuby/(\\d+(?:\\.\\d+)*)",
+   "product": "ruby",
+   "vendor": "ruby-lang",
+   "cpe": "cpe:2.3:a:ruby-lang:ruby:{version}"
+  },
+  {
+   "header": "Server",
+   "regex": "Phusion[ _]Passenger\\D{0,12}(\\d+(?:\\.\\d+)*)",
+   "product": "passenger",
+   "vendor": "phusion",
+   "cpe": "cpe:2.3:a:phusion:passenger:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "\\bPHP(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "php",
+   "vendor": "php",
+   "cpe": "cpe:2.3:a:php:php:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "^Express$",
+   "product": "express",
+   "vendor": "expressjs",
+   "cpe": "cpe:2.3:a:expressjs:express:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "\\bNext\\.js(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "next.js",
+   "vendor": "vercel",
+   "cpe": "cpe:2.3:a:vercel:next.js:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "\\bNode(?:\\.js)?/?v?(\\d+(?:\\.\\d+)*)",
+   "product": "node",
+   "vendor": "nodejs",
+   "cpe": "cpe:2.3:a:nodejs:node.js:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "\\bASP\\.NET\\b",
+   "product": "asp.net",
+   "vendor": "microsoft",
+   "cpe": "cpe:2.3:a:microsoft:asp.net:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "Phusion[ _]Passenger\\D{0,12}(\\d+(?:\\.\\d+)*)",
+   "product": "passenger",
+   "vendor": "phusion",
+   "cpe": "cpe:2.3:a:phusion:passenger:{version}"
+  },
+  {
+   "header": "X-Powered-By",
+   "regex": "\\bPleskLin\\b|\\bPleskWin\\b",
+   "product": "plesk",
+   "vendor": "plesk",
+   "cpe": "cpe:2.3:a:plesk:plesk:{version}"
+  },
+  {
+   "header": "X-AspNet-Version",
+   "regex": "(\\d+(?:\\.\\d+)*)",
+   "product": "asp.net",
+   "vendor": "microsoft",
+   "cpe": "cpe:2.3:a:microsoft:asp.net:{version}"
+  },
+  {
+   "header": "X-AspNetMvc-Version",
+   "regex": "(\\d+(?:\\.\\d+)*)",
+   "product": "asp.net-mvc",
+   "vendor": "microsoft",
+   "cpe": "cpe:2.3:a:microsoft:asp.net_mvc:{version}"
+  },
+  {
+   "header": "X-Generator",
+   "regex": "^Drupal(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "header": "X-Generator",
+   "regex": "^WordPress(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}"
+  },
+  {
+   "header": "X-Generator",
+   "regex": "^TYPO3",
+   "product": "typo3",
+   "vendor": "typo3",
+   "cpe": "cpe:2.3:a:typo3:typo3:{version}"
+  },
+  {
+   "header": "X-Drupal-Cache",
+   "regex": ".+",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "header": "X-Drupal-Dynamic-Cache",
+   "regex": ".+",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "header": "Via",
+   "regex": "\\bvarnish(?:\\s*\\(Varnish/(\\d+(?:\\.\\d+)*)\\))?",
+   "product": "varnish",
+   "vendor": "varnish-cache",
+   "cpe": "cpe:2.3:a:varnish-cache:varnish:{version}"
+  },
+  {
+   "header": "Via",
+   "regex": "\\bsquid(?:/(\\d+(?:\\.\\d+)*))?",
+   "product": "squid",
+   "vendor": "squid-cache",
+   "cpe": "cpe:2.3:a:squid-cache:squid:{version}"
+  },
+  {
+   "header": "X-Jenkins",
+   "regex": "(\\d+(?:\\.\\d+)*)",
+   "product": "jenkins",
+   "vendor": "jenkins",
+   "cpe": "cpe:2.3:a:jenkins:jenkins:{version}"
+  },
+  {
+   "header": "kbn-version",
+   "regex": "(\\d+(?:\\.\\d+)*)",
+   "product": "kibana",
+   "vendor": "elastic",
+   "cpe": "cpe:2.3:a:elastic:kibana:{version}"
+  },
+  {
+   "header": "X-Elastic-Product",
+   "regex": "Elasticsearch",
+   "product": "elasticsearch",
+   "vendor": "elastic",
+   "cpe": "cpe:2.3:a:elastic:elasticsearch:{version}"
+  },
+  {
+   "header": "X-Gitlab-Meta",
+   "regex": ".+",
+   "product": "gitlab",
+   "vendor": "gitlab",
+   "cpe": "cpe:2.3:a:gitlab:gitlab:{version}"
+  },
+  {
+   "header": "X-Magento-Tags",
+   "regex": ".+",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}"
+  },
+  {
+   "header": "X-Magento-Cache-Debug",
+   "regex": ".+",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}"
+  },
+  {
+   "header": "Powered-By",
+   "regex": "PrestaShop",
+   "product": "prestashop",
+   "vendor": "prestashop",
+   "cpe": "cpe:2.3:a:prestashop:prestashop:{version}"
+  }
+ ],
+ "generator": [
+  {
+   "regex": "^WordPress(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}"
+  },
+  {
+   "regex": "^Joomla!?(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}"
+  },
+  {
+   "regex": "^Drupal(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "regex": "^TYPO3(?:\\s+CMS)?(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "typo3",
+   "vendor": "typo3",
+   "cpe": "cpe:2.3:a:typo3:typo3:{version}"
+  },
+  {
+   "regex": "^PrestaShop(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "prestashop",
+   "vendor": "prestashop",
+   "cpe": "cpe:2.3:a:prestashop:prestashop:{version}"
+  },
+  {
+   "regex": "^Magento(?:\\s+(\\d+(?:\\.\\d+)*))?",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}"
+  },
+  {
+   "regex": "^MediaWiki\\s+(\\d+(?:\\.\\d+)*)",
+   "product": "mediawiki",
+   "vendor": "mediawiki",
+   "cpe": "cpe:2.3:a:mediawiki:mediawiki:{version}"
+  },
+  {
+   "regex": "^Ghost\\s+(\\d+(?:\\.\\d+)*)",
+   "product": "ghost",
+   "vendor": "ghost",
+   "cpe": "cpe:2.3:a:ghost:ghost:{version}"
+  },
+  {
+   "regex": "^Hugo\\s+(\\d+(?:\\.\\d+)*)",
+   "product": "hugo",
+   "vendor": "gohugo",
+   "cpe": "cpe:2.3:a:gohugo:hugo:{version}"
+  },
+  {
+   "regex": "^Jekyll\\s+v?(\\d+(?:\\.\\d+)*)",
+   "product": "jekyll",
+   "vendor": "jekyllrb",
+   "cpe": "cpe:2.3:a:jekyllrb:jekyll:{version}"
+  }
+ ],
+ "body": [
+  {
+   "regex": "<meta name=\\\"generator\\\" content=\\\"WordPress (\\d+(?:\\.\\d+)*)",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}"
+  },
+  {
+   "regex": "<meta name=\\\"generator\\\" content=\\\"Joomla! (\\d+(?:\\.\\d+)*)",
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}"
+  },
+  {
+   "regex": "<!--[^>]{0,120}?\\bWordPress\\s+v?(\\d+\\.\\d+(?:\\.\\d+)*)",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "<!--[^>]{0,120}?\\bDrupal\\s+v?(\\d+(?:\\.\\d+)*)",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "<!--[^>]{0,120}?\\bJoomla!?\\s+v?(\\d+\\.\\d+(?:\\.\\d+)*)",
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "<!--[^>]{0,120}?\\bTYPO3\\s+v?(\\d+\\.\\d+(?:\\.\\d+)*)",
+   "product": "typo3",
+   "vendor": "typo3",
+   "cpe": "cpe:2.3:a:typo3:typo3:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "<!--[^>]{0,120}?\\bMagento\\s+v?(\\d+\\.\\d+(?:\\.\\d+)*)",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "<!--[^>]{0,120}?\\bPrestaShop\\s+v?(\\d+\\.\\d+(?:\\.\\d+)*)",
+   "product": "prestashop",
+   "vendor": "prestashop",
+   "cpe": "cpe:2.3:a:prestashop:prestashop:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "/wp-includes/[^\\\"'\\s>]+\\?ver=(\\d+\\.\\d+(?:\\.\\d+)?)[\\\"'&]",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}",
+   "confidence": "low",
+   "note": "?ver= on a core asset usually equals the WordPress core version"
+  },
+  {
+   "regex": "/wp-(?:content|includes)/",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "Drupal\\.settings|data-drupal-selector|drupalSettings",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "/media/system/js/|/components/com_[a-z]+",
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "text/x-magento-init|Mage\\.Cookies|/static/version\\d+/frontend/",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "var\\s+prestashop\\s*=|/modules/ps_[a-z]+/",
+   "product": "prestashop",
+   "vendor": "prestashop",
+   "cpe": "cpe:2.3:a:prestashop:prestashop:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "/typo3temp/|/typo3conf/",
+   "product": "typo3",
+   "vendor": "typo3",
+   "cpe": "cpe:2.3:a:typo3:typo3:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "Jenkins ver\\. (\\d+(?:\\.\\d+)*)",
+   "product": "jenkins",
+   "vendor": "jenkins",
+   "cpe": "cpe:2.3:a:jenkins:jenkins:{version}"
+  },
+  {
+   "regex": "<meta content=\\\"GitLab\\\" property=\\\"og:site_name\\\"",
+   "product": "gitlab",
+   "vendor": "gitlab",
+   "cpe": "cpe:2.3:a:gitlab:gitlab:{version}",
+   "confidence": "medium"
+  },
+  {
+   "regex": "\\\"buildInfo\\\"\\s*:\\s*\\{[^}]{0,400}?\\\"version\\\"\\s*:\\s*\\\"(\\d+(?:\\.\\d+)*)",
+   "product": "grafana",
+   "vendor": "grafana",
+   "cpe": "cpe:2.3:a:grafana:grafana:{version}"
+  },
+  {
+   "regex": "<kbn-injected-metadata data=\\\"\\{&quot;version&quot;:&quot;(\\d+(?:\\.\\d+)*)",
+   "product": "kibana",
+   "vendor": "elastic",
+   "cpe": "cpe:2.3:a:elastic:kibana:{version}"
+  },
+  {
+   "regex": "\\\"number\\\"\\s*:\\s*\\\"(\\d+(?:\\.\\d+)*)\\\"[\\s\\S]{0,600}?\\\"tagline\\\"\\s*:\\s*\\\"You Know, for Search\\\"",
+   "product": "elasticsearch",
+   "vendor": "elastic",
+   "cpe": "cpe:2.3:a:elastic:elasticsearch:{version}"
+  },
+  {
+   "regex": "<meta name=\\\"csrf-param\\\" content=\\\"authenticity_token\\\"",
+   "product": "rails",
+   "vendor": "rubyonrails",
+   "cpe": "cpe:2.3:a:rubyonrails:rails:{version}",
+   "confidence": "low"
+  },
+  {
+   "regex": "name=[\\\"']csrfmiddlewaretoken[\\\"']",
+   "product": "django",
+   "vendor": "djangoproject",
+   "cpe": "cpe:2.3:a:djangoproject:django:{version}",
+   "confidence": "low"
+  },
+  {
+   "regex": "<(?:title|h3)>Apache Tomcat/(\\d+(?:\\.\\d+)*)",
+   "product": "tomcat",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:tomcat:{version}"
+  },
+  {
+   "regex": "<address>Apache/(\\d+(?:\\.\\d+)*)[^<]{0,120}Server at",
+   "product": "apache",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:http_server:{version}"
+  },
+  {
+   "regex": "<center>nginx/(\\d+(?:\\.\\d+)*)</center>",
+   "product": "nginx",
+   "vendor": "nginx",
+   "cpe": "cpe:2.3:a:nginx:nginx:{version}"
+  },
+  {
+   "regex": "<address>Microsoft-IIS/(\\d+(?:\\.\\d+)*)",
+   "product": "iis",
+   "vendor": "microsoft",
+   "cpe": "cpe:2.3:a:microsoft:internet_information_services:{version}"
+  },
+  {
+   "regex": "Powered by <a href=\\\"https?://www\\.jetty\\.com\\\"|<hr/?><a href=\\\"https?://(?:www\\.)?eclipse\\.org/jetty\\\">Powered by Jetty://\\s*(\\d+(?:\\.\\d+)*)?",
+   "product": "jetty",
+   "vendor": "eclipse",
+   "cpe": "cpe:2.3:a:eclipse:jetty:{version}",
+   "confidence": "medium"
+  }
+ ],
+ "paths": [
+  {
+   "path": "/readme.html",
+   "regex": "<br\\s*/?>\\s*Version\\s+(\\d+(?:\\.\\d+)*)",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}"
+  },
+  {
+   "path": "/readme.html",
+   "regex": "wordpress\\.org",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}",
+   "confidence": "medium"
+  },
+  {
+   "path": "/wp-login.php",
+   "regex": "wp-admin/css/[^\\\"']+\\?ver=(\\d+\\.\\d+(?:\\.\\d+)?)",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}",
+   "confidence": "medium"
+  },
+  {
+   "path": "/wp-login.php",
+   "regex": "<!--[^>]{0,120}?WordPress\\s+v?(\\d+\\.\\d+(?:\\.\\d+)*)",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}",
+   "confidence": "medium"
+  },
+  {
+   "path": "/CHANGELOG.txt",
+   "regex": "(?m)^Drupal (\\d+(?:\\.\\d+)*)\\b",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "path": "/core/CHANGELOG.txt",
+   "regex": "(?m)^Drupal (\\d+(?:\\.\\d+)*)\\b",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "path": "/administrator/manifests/files/joomla.xml",
+   "regex": "<version>(\\d+(?:\\.\\d+)*)</version>",
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}"
+  },
+  {
+   "path": "/magento_version",
+   "regex": "^Magento/(\\d+(?:\\.\\d+)*)",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}"
+  },
+  {
+   "path": "/server-status",
+   "regex": "Server Version:\\s*Apache/(\\d+(?:\\.\\d+)*)",
+   "product": "apache",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:http_server:{version}"
+  },
+  {
+   "path": "/server-status",
+   "regex": "Server Version:[^<\\n]*\\bPHP/(\\d+(?:\\.\\d+)*)",
+   "product": "php",
+   "vendor": "php",
+   "cpe": "cpe:2.3:a:php:php:{version}"
+  },
+  {
+   "path": "/server-status",
+   "regex": "Server Version:[^<\\n]*\\bOpenSSL/(\\d+(?:\\.\\d+)*[a-z]?)",
+   "product": "openssl",
+   "vendor": "openssl",
+   "cpe": "cpe:2.3:a:openssl:openssl:{version}"
+  },
+  {
+   "path": "/server-info",
+   "regex": "Server Version:\\s*(?:</[a-z]+>\\s*)*(?:<[a-z]+>\\s*)*Apache/(\\d+(?:\\.\\d+)*)",
+   "product": "apache",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:http_server:{version}"
+  },
+  {
+   "path": "/phpinfo.php",
+   "regex": "PHP Version\\s*(?:</[a-z0-9]+>\\s*)*(\\d+(?:\\.\\d+)*)",
+   "product": "php",
+   "vendor": "php",
+   "cpe": "cpe:2.3:a:php:php:{version}"
+  },
+  {
+   "path": "/api/health",
+   "regex": "\\\"database\\\"\\s*:\\s*\\\"ok\\\"[\\s\\S]{0,200}?\\\"version\\\"\\s*:\\s*\\\"(\\d+(?:\\.\\d+)*)",
+   "product": "grafana",
+   "vendor": "grafana",
+   "cpe": "cpe:2.3:a:grafana:grafana:{version}"
+  },
+  {
+   "path": "/login",
+   "regex": "\\\"buildInfo\\\"\\s*:\\s*\\{[^}]{0,400}?\\\"version\\\"\\s*:\\s*\\\"(\\d+(?:\\.\\d+)*)",
+   "product": "grafana",
+   "vendor": "grafana",
+   "cpe": "cpe:2.3:a:grafana:grafana:{version}"
+  }
+ ],
+ "generic_paths": [
+  "/robots.txt",
+  "/package.json",
+  "/composer.json",
+  "/.well-known/security.txt",
+  "/api/version",
+  "/__version__",
+  "/version.json"
+ ],
+ "robots": [
+  {
+   "regex": "(?mi)^(?:dis)?allow:\\s*/wp-admin/",
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}"
+  },
+  {
+   "regex": "(?mi)^(?:dis)?allow:\\s*/administrator/",
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}"
+  },
+  {
+   "regex": "(?mi)^disallow:\\s*/core/[\\s\\S]*^disallow:\\s*/profiles/",
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  {
+   "regex": "(?mi)^disallow:\\s*/(?:index\\.php/)?(?:checkout|catalogsearch|customer)/",
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}"
+  },
+  {
+   "regex": "(?mi)^disallow:\\s*/\\*?(?:\\?|&)?(?:controller=|id_currency=|orderby=)",
+   "product": "prestashop",
+   "vendor": "prestashop",
+   "cpe": "cpe:2.3:a:prestashop:prestashop:{version}"
+  },
+  {
+   "regex": "(?mi)^disallow:\\s*/typo3/",
+   "product": "typo3",
+   "vendor": "typo3",
+   "cpe": "cpe:2.3:a:typo3:typo3:{version}"
+  }
+ ],
+ "favicon": {
+  "81586312": {
+   "product": "jenkins",
+   "vendor": "jenkins",
+   "cpe": "cpe:2.3:a:jenkins:jenkins:{version}"
+  },
+  "2123863676": {
+   "product": "grafana",
+   "vendor": "grafana",
+   "cpe": "cpe:2.3:a:grafana:grafana:{version}"
+  },
+  "1278323681": {
+   "product": "gitlab",
+   "vendor": "gitlab",
+   "cpe": "cpe:2.3:a:gitlab:gitlab:{version}"
+  },
+  "-267431135": {
+   "product": "kibana",
+   "vendor": "elastic",
+   "cpe": "cpe:2.3:a:elastic:kibana:{version}"
+  },
+  "-297069493": {
+   "product": "tomcat",
+   "vendor": "apache",
+   "cpe": "cpe:2.3:a:apache:tomcat:{version}"
+  },
+  "116323821": {
+   "product": "spring-boot",
+   "vendor": "vmware",
+   "cpe": "cpe:2.3:a:vmware:spring_boot:{version}"
+  },
+  "981867722": {
+   "product": "jira",
+   "vendor": "atlassian",
+   "cpe": "cpe:2.3:a:atlassian:jira:{version}"
+  },
+  "-305179312": {
+   "product": "confluence",
+   "vendor": "atlassian",
+   "cpe": "cpe:2.3:a:atlassian:confluence:{version}"
+  },
+  "-476231906": {
+   "product": "phpmyadmin",
+   "vendor": "phpmyadmin",
+   "cpe": "cpe:2.3:a:phpmyadmin:phpmyadmin:{version}"
+  },
+  "1485257654": {
+   "product": "sonarqube",
+   "vendor": "sonarsource",
+   "cpe": "cpe:2.3:a:sonarsource:sonarqube:{version}"
+  }
+ },
+ "libraries": [
+  {
+   "regex": "(?:^|[/@\\\"'=])jquery[-/@.]v?(\\d+(?:\\.\\d+)+)(?![\\d.]*[-.]?(?:ui|migrate))",
+   "product": "jquery",
+   "vendor": "jquery",
+   "cpe": "cpe:2.3:a:jquery:jquery:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])jquery(?:\\.slim)?(?:\\.min)?\\.js\\?ver=v?(\\d+(?:\\.\\d+)+)",
+   "product": "jquery",
+   "vendor": "jquery",
+   "cpe": "cpe:2.3:a:jquery:jquery:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])jquery-ui[-/@.](?:js/)?v?(\\d+(?:\\.\\d+)+)",
+   "product": "jquery-ui",
+   "vendor": "jqueryui",
+   "cpe": "cpe:2.3:a:jqueryui:jquery_ui:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])react(?:-dom)?(?:\\.production|\\.development)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "react",
+   "vendor": "facebook",
+   "cpe": "cpe:2.3:a:facebook:react:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])vue(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "vue",
+   "vendor": "vuejs",
+   "cpe": "cpe:2.3:a:vuejs:vue.js:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])angular(?:\\.?js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "angularjs",
+   "vendor": "angularjs",
+   "cpe": "cpe:2.3:a:angularjs:angular.js:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])@angular/core@v?(\\d+(?:\\.\\d+)+)",
+   "product": "angular",
+   "vendor": "angular",
+   "cpe": "cpe:2.3:a:angular:angular:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])(?:twitter-)?bootstrap[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "bootstrap",
+   "vendor": "getbootstrap",
+   "cpe": "cpe:2.3:a:getbootstrap:bootstrap:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])bootstrap(?:\\.bundle)?(?:\\.min)?\\.(?:js|css)\\?ver=v?(\\d+(?:\\.\\d+)+)",
+   "product": "bootstrap",
+   "vendor": "getbootstrap",
+   "cpe": "cpe:2.3:a:getbootstrap:bootstrap:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])moment(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "moment",
+   "vendor": "momentjs",
+   "cpe": "cpe:2.3:a:momentjs:moment:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])lodash(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "lodash",
+   "vendor": "lodash",
+   "cpe": "cpe:2.3:a:lodash:lodash:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])d3(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "d3",
+   "vendor": "d3js",
+   "cpe": "cpe:2.3:a:d3js:d3:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])d3\\.v(\\d+)(?:\\.min)?\\.js",
+   "product": "d3",
+   "vendor": "d3js",
+   "cpe": "cpe:2.3:a:d3js:d3:{version}",
+   "confidence": "low",
+   "note": "major version only"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])chart(?:\\.js|js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "chart.js",
+   "vendor": "chartjs",
+   "cpe": "cpe:2.3:a:chartjs:chart.js:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])three(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "three.js",
+   "vendor": "threejs",
+   "cpe": "cpe:2.3:a:threejs:three.js:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])three\\.js/r(\\d+)",
+   "product": "three.js",
+   "vendor": "threejs",
+   "cpe": "cpe:2.3:a:threejs:three.js:{version}",
+   "confidence": "low",
+   "note": "three.js release number (rNNN)"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])underscore(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "underscore",
+   "vendor": "underscorejs",
+   "cpe": "cpe:2.3:a:underscorejs:underscore:{version}"
+  },
+  {
+   "regex": "(?:^|[/@\\\"'=])handlebars(?:\\.js)?[-/@]v?(\\d+(?:\\.\\d+)+)",
+   "product": "handlebars",
+   "vendor": "handlebarsjs",
+   "cpe": "cpe:2.3:a:handlebarsjs:handlebars:{version}"
+  }
+ ],
+ "packages": {
+  "jquery": {
+   "product": "jquery",
+   "vendor": "jquery",
+   "cpe": "cpe:2.3:a:jquery:jquery:{version}"
+  },
+  "react": {
+   "product": "react",
+   "vendor": "facebook",
+   "cpe": "cpe:2.3:a:facebook:react:{version}"
+  },
+  "vue": {
+   "product": "vue",
+   "vendor": "vuejs",
+   "cpe": "cpe:2.3:a:vuejs:vue.js:{version}"
+  },
+  "angular": {
+   "product": "angularjs",
+   "vendor": "angularjs",
+   "cpe": "cpe:2.3:a:angularjs:angular.js:{version}"
+  },
+  "@angular/core": {
+   "product": "angular",
+   "vendor": "angular",
+   "cpe": "cpe:2.3:a:angular:angular:{version}"
+  },
+  "bootstrap": {
+   "product": "bootstrap",
+   "vendor": "getbootstrap",
+   "cpe": "cpe:2.3:a:getbootstrap:bootstrap:{version}"
+  },
+  "moment": {
+   "product": "moment",
+   "vendor": "momentjs",
+   "cpe": "cpe:2.3:a:momentjs:moment:{version}"
+  },
+  "lodash": {
+   "product": "lodash",
+   "vendor": "lodash",
+   "cpe": "cpe:2.3:a:lodash:lodash:{version}"
+  },
+  "d3": {
+   "product": "d3",
+   "vendor": "d3js",
+   "cpe": "cpe:2.3:a:d3js:d3:{version}"
+  },
+  "chart.js": {
+   "product": "chart.js",
+   "vendor": "chartjs",
+   "cpe": "cpe:2.3:a:chartjs:chart.js:{version}"
+  },
+  "three": {
+   "product": "three.js",
+   "vendor": "threejs",
+   "cpe": "cpe:2.3:a:threejs:three.js:{version}"
+  },
+  "express": {
+   "product": "express",
+   "vendor": "expressjs",
+   "cpe": "cpe:2.3:a:expressjs:express:{version}"
+  },
+  "next": {
+   "product": "next.js",
+   "vendor": "vercel",
+   "cpe": "cpe:2.3:a:vercel:next.js:{version}"
+  },
+  "drupal/core": {
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  "drupal/core-recommended": {
+   "product": "drupal",
+   "vendor": "drupal",
+   "cpe": "cpe:2.3:a:drupal:drupal:{version}"
+  },
+  "laravel/framework": {
+   "product": "laravel",
+   "vendor": "laravel",
+   "cpe": "cpe:2.3:a:laravel:laravel:{version}"
+  },
+  "symfony/symfony": {
+   "product": "symfony",
+   "vendor": "sensiolabs",
+   "cpe": "cpe:2.3:a:sensiolabs:symfony:{version}"
+  },
+  "typo3/cms-core": {
+   "product": "typo3",
+   "vendor": "typo3",
+   "cpe": "cpe:2.3:a:typo3:typo3:{version}"
+  },
+  "magento/product-community-edition": {
+   "product": "magento",
+   "vendor": "magento",
+   "cpe": "cpe:2.3:a:magento:magento:{version}"
+  },
+  "johnpbloch/wordpress": {
+   "product": "wordpress",
+   "vendor": "wordpress",
+   "cpe": "cpe:2.3:a:wordpress:wordpress:{version}"
+  },
+  "joomla/joomla-cms": {
+   "product": "joomla",
+   "vendor": "joomla",
+   "cpe": "cpe:2.3:a:joomla:joomla\\!:{version}"
+  }
+ }
+}

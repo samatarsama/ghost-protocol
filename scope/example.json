@@ -1,0 +1,19 @@
+{
+  "authorized_at": "2026-12-05",
+  "hosts": [
+    "127.0.0.1",
+    "localhost",
+    "::1"
+  ],
+  "notes": "Example safe-default scope limited to the local loopback interface.",
+  "owner": "example@local",
+  "ports": [
+    80,
+    443,
+    "8000-9100"
+  ],
+  "url_prefixes": [
+    "http://127.0.0.1:",
+    "http://localhost:"
+  ]
+}

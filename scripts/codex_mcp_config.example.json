@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "recon-suite": {
+      "command": "/absolute/path/to/recon_suite/scripts/mcp_stdio.sh",
+      "args": [],
+      "env": {
+        "RECON_SUITE_URL": "http://127.0.0.1:8900",
+        "NO_PROXY": "127.0.0.1,localhost"
+      }
+    }
+  }
+}

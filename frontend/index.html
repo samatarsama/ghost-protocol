@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recon Suite</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>&#128269;</text></svg>" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <nav id="sidebar" aria-label="Primary">
+      <div class="brand">
+        <span class="brand-mark">&#9673;</span>
+        <span class="brand-name">recon&nbsp;suite</span>
+      </div>
+      <ul class="nav-list" id="nav-list">
+        <li class="nav-section">Functions</li>
+        <li><a href="#dashboard" data-tab="dashboard"><span class="ico">&#9636;</span><span class="lbl">Dashboard</span></a></li>
+        <li><a href="#chat" data-tab="chat"><span class="ico">&#9993;</span><span class="lbl">Chat</span></a></li>
+        <li><a href="#engagements" data-tab="engagements"><span class="ico">&#9999;</span><span class="lbl">Engagements</span></a></li>
+        <li><a href="#reports" data-tab="reports"><span class="ico">&#9638;</span><span class="lbl">Reports</span></a></li>
+        <li><a href="#ai_recon" data-tab="ai_recon"><span class="ico">&#10022;</span><span class="lbl">AI Recon</span></a></li>
+        <li><a href="#ai_runner" data-tab="ai_runner"><span class="ico">&#129302;</span><span class="lbl">AI Runner</span></a></li>
+
+        <li class="nav-section">Recon &amp; Attack</li>
+        <li><a href="#scope" data-tab="scope"><span class="ico">&#9678;</span><span class="lbl">Scope</span></a></li>
+        <li><a href="#recon" data-tab="recon"><span class="ico">&#9680;</span><span class="lbl">Recon</span></a></li>
+        <li><a href="#search" data-tab="search"><span class="ico">&#9776;</span><span class="lbl">Search</span></a></li>
+        <li><a href="#dorks" data-tab="dorks"><span class="ico">&#8981;</span><span class="lbl">Dorks</span></a></li>
+        <li><a href="#scanners" data-tab="scanners"><span class="ico">&#9881;</span><span class="lbl">Scanners</span></a></li>
+        <li><a href="#repeater" data-tab="repeater"><span class="ico">&#8635;</span><span class="lbl">Repeater</span></a></li>
+        <li><a href="#owasp" data-tab="owasp"><span class="ico">&#9878;</span><span class="lbl">OWASP</span></a></li>
+        <li><a href="#modules" data-tab="modules"><span class="ico">&#9638;</span><span class="lbl">Modules</span></a></li>
+        <li><a href="#versions" data-tab="versions"><span class="ico">&#9873;</span><span class="lbl">Versions</span></a></li>
+
+        <li class="nav-section">Platform</li>
+        <li><a href="#workspaces" data-tab="workspaces"><span class="ico">&#9783;</span><span class="lbl">Workspaces</span></a></li>
+        <li><a href="#assets" data-tab="assets"><span class="ico">&#8962;</span><span class="lbl">Assets</span></a></li>
+        <li><a href="#notifications" data-tab="notifications"><span class="ico">&#128276;</span><span class="lbl">Notifications</span></a></li>
+        <li><a href="#skills" data-tab="skills"><span class="ico">&#10070;</span><span class="lbl">Skills</span></a></li>
+
+        <li class="nav-section">Audit &amp; System</li>
+        <li><a href="#traffic" data-tab="traffic"><span class="ico">&#8644;</span><span class="lbl">Traffic</span></a></li>
+        <li><a href="#commands" data-tab="commands"><span class="ico">&#10095;</span><span class="lbl">Commands</span></a></li>
+        <li><a href="#llm_records" data-tab="llm_records"><span class="ico">&#9697;</span><span class="lbl">LLM Records</span></a></li>
+        <li><a href="#settings" data-tab="settings"><span class="ico">&#9881;</span><span class="lbl">Settings</span></a></li>
+      </ul>
+      <div class="nav-foot">
+        <span class="muted small">offline / local</span>
+      </div>
+    </nav>
+
+    <!-- Top bar -->
+    <header id="topbar">
+      <div class="tb-left">
+        <span class="tb-label">owner</span>
+        <span id="tb-owner" class="tb-value mono">&mdash;</span>
+      </div>
+      <div class="tb-right">
+        <span id="tb-llm" class="pill pill-muted" title="LLM backend status">
+          <span class="dot"></span><span class="pill-txt">llm: unknown</span>
+        </span>
+        <span id="tb-scope" class="pill pill-red" title="Scope load state">
+          <span class="dot"></span><span class="pill-txt">scope: not loaded</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Scope bypass warning banner (shown when enforcement is OFF) -->
+    <div id="bypass-banner" class="bypass-banner hidden" role="alert">
+      <span class="bb-icon">&#9888;</span>
+      <span class="bb-text">
+        <strong>SCOPE DISABLED</strong> &mdash;
+        all targets are allowed.
+        <span id="bb-reason" class="bb-reason mono"></span>
+        <span class="bb-countdown">auto-reactivates in <span id="bb-remaining">&mdash;</span></span>
+      </span>
+      <button id="bb-reenable" type="button" class="bb-btn">Re-enable scope now</button>
+    </div>
+
+    <!-- Main pane -->
+    <main id="main" tabindex="-1">
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <div id="toast-host" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
